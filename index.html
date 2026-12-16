@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Household Water Usage Calculator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">💧</span>
+                <div>
+                    <h2>WaterWise</h2>
+                    <small>Household Tracker</small>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="#" class="nav-link active" data-page="home">
+                    <span>⌂</span> Home
+                </a>
+
+                <a href="#" class="nav-link" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-page="calculator">
+                    <span>⊕</span> Water Calculator
+                </a>
+
+                <a href="#" class="nav-link" data-page="analytics">
+                    <span>▥</span> Analytics
+                </a>
+
+                <a href="#" class="nav-link" data-page="history">
+                    <span>◷</span> Usage History
+                </a>
+
+                <p class="nav-heading secondary-heading">MORE</p>
+
+                <a href="#" class="nav-link" data-page="tips">
+                    <span>♧</span> Water Saving Tips
+                </a>
+
+                <a href="#" class="nav-link" data-page="about">
+                    <span>ⓘ</span> About Project
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="water-message">
+                    <span>🌱</span>
+                    <h4>Save Water, Save Life</h4>
+                    <p>Every drop counts. Make every drop matter.</p>
+                </div>
+                <p class="sidebar-footer">WaterWise © 2026</p>
+            </div>
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Household / <span id="breadcrumb-name">Home</span></p>
+                    <h2 id="page-heading">Welcome to WaterWise</h2>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-display" id="current-date"></div>
+                    <div class="profile-avatar">H</div>
+                </div>
+            </header>
+
+
+            <!-- HOME PAGE -->
+            <section class="page-section active" id="home">
+
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <span class="hero-tag">💧 SMART WATER MANAGEMENT</span>
+
+                        <h1>Every Drop Counts.<br>
+                            <span>Every Action Matters.</span>
+                        </h1>
+
+                        <p>
+                            Monitor your household water consumption,
+                            understand your daily usage and take small
+                            steps towards a water-efficient lifestyle.
+                        </p>
+
+                        <button class="primary-btn" data-go="calculator">
+                            Calculate Water Usage →
+                        </button>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="water-circle">
+                            <span>💧</span>
+                        </div>
+                        <div class="floating-card">
+                            <span>🌍</span>
+                            <div>
+                                <strong>Save Water</strong>
+                                <small>Build a better future</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>What can you do?</h2>
+                        <p>Manage your household water consumption easily.</p>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon blue">▦</div>
+                        <h3>Track Consumption</h3>
+                        <p>Calculate the water used in different household activities.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon green">▥</div>
+                        <h3>Analyze Usage</h3>
+                        <p>Understand which activities consume the most water.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon orange">🌱</div>
+                        <h3>Save Water</h3>
+                        <p>Get useful recommendations to reduce unnecessary wastage.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section" id="dashboard">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Household Overview</h2>
+                        <p>Your household water consumption at a glance.</p>
+                    </div>
+
+                    <button class="primary-btn" data-go="calculator">+ Add Usage</button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Daily Usage</span>
+                            <span class="stat-icon blue">💧</span>
+                        </div>
+                        <h2 id="dash-daily">0 L</h2>
+                        <p>Today's consumption</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Monthly Usage</span>
+                            <span class="stat-icon green">📊</span>
+                        </div>
+                        <h2 id="dash-monthly">0 L</h2>
+                        <p>Estimated monthly consumption</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Per Person Usage</span>
+                            <span class="stat-icon orange">👤</span>
+                        </div>
+                        <h2 id="dash-person">0 L</h2>
+                        <p>Average daily consumption</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Activities Recorded</span>
+                            <span class="stat-icon purple">✓</span>
+                        </div>
+                        <h2 id="dash-activities">0</h2>
+                        <p>Today's activity records</p>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+                        <h3>Activity-wise Consumption</h3>
+                        <p class="muted">Today's water usage distribution</p>
+
+                        <div id="activity-breakdown" class="breakdown-list">
+                            <p class="empty-message">No usage records available. Add your first calculation.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Household Details</h3>
+
+                        <div class="household-form">
+                            <label>Household Name</label>
+                            <input type="text" id="household-name" placeholder="e.g. Sharma Family">
+
+                            <label>Number of Members</label>
+                            <input type="number" id="member-count" min="1" value="4">
+
+                            <button class="primary-btn full-btn" id="save-household">
+                                Save Household Details
+                            </button>
+
+                            <p id="household-message" class="form-message"></p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CALCULATOR PAGE -->
+            <section class="page-section" id="calculator">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Water Usage Calculator</h2>
+                        <p>Calculate how much water your household consumes.</p>
+                    </div>
+                </div>
+
+                <div class="content-card calculator-card">
+
+                    <div class="calculator-intro">
+                        <h3>Enter Your Water Usage Details</h3>
+                        <p>Choose a calculation method for each activity.</p>
+                    </div>
+
+                    <form id="water-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="activity">Select Activity</label>
+                                <select id="activity" required>
+                                    <option value="">Choose Activity</option>
+                                    <option value="Bathing">Bathing</option>
+                                    <option value="Toilet">Toilet Flushing</option>
+                                    <option value="Laundry">Laundry</option>
+                                    <option value="Dishwashing">Dishwashing</option>
+                                    <option value="Cooking">Cooking</option>
+                                    <option value="Drinking">Drinking</option>
+                                    <option value="Cleaning">House Cleaning</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="method">Calculation Method</label>
+                                <select id="method" required>
+                                    <option value="manual">Manual Litre Entry</option>
+                                    <option value="activity">Activity-Based Calculation</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div id="manual-input" class="form-group">
+                            <label for="manual-litres">Water Used (Litres)</label>
+                            <input type="number" id="manual-litres"
+                                min="0.01" step="0.01" placeholder="Enter water quantity">
+                        </div>
+
+                        <div id="activity-input" class="hidden">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="flow-rate">Flow Rate (Litres/Minute)</label>
+                                    <input type="number" id="flow-rate" min="0.01"
+                                        step="0.01" placeholder="e.g. 8">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="duration">Duration (Minutes)</label>
+                                    <input type="number" id="duration" min="0.01"
+                                        step="0.01" placeholder="e.g. 10">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="frequency">Number of Uses / Loads</label>
+                                    <input type="number" id="frequency" min="1"
+                                        step="1" placeholder="e.g. 4">
+                                </div>
+
+                            </div>
+
+                            <p class="input-note">
+                                For appliances and bucket-based activities, enter the
+                                appropriate litres-per-use value as the flow rate.
+                            </p>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usage-date">Usage Date</label>
+                            <input type="date" id="usage-date" required>
+                        </div>
+
+                        <div class="calculator-actions">
+                            <button type="reset" class="secondary-btn">Clear Form</button>
+                            <button type="submit" class="primary-btn">Calculate Usage →</button>
+                        </div>
+
+                    </form>
+
+                    <div id="calculation-result" class="result-box hidden">
+                        <span>CALCULATED WATER CONSUMPTION</span>
+                        <h2 id="result-value">0 L</h2>
+                        <p id="result-description"></p>
+                        <button type="button" id="save-record" class="primary-btn">
+                            Save Usage Record
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS PAGE -->
+            <section class="page-section" id="analytics">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Water Usage Analytics</h2>
+                        <p>Understand your household consumption patterns.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Activity Consumption Comparison</h3>
+                    <p class="muted">Daily water consumption by activity</p>
+
+                    <div id="analytics-chart" class="chart-container">
+                        <p class="empty-message">Add usage records to view analytics.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY PAGE -->
+            <section class="page-section" id="history">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Usage History</h2>
+                        <p>View your previously recorded water consumption.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Activity</th>
+                                    <th>Method</th>
+                                    <th>Water Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body">
+                                <tr>
+                                    <td colspan="4" class="empty-message">
+                                        No usage records available.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- TIPS PAGE -->
+            <section class="page-section" id="tips">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Water Saving Tips</h2>
+                        <p>Small habits can make a big difference.</p>
+                    </div>
+                </div>
+
+                <div class="tips-grid">
+
+                    <div class="tip-card">
+                        <span>🚿</span>
+                        <h3>Reduce Shower Time</h3>
+                        <p>Take shorter showers to reduce unnecessary water consumption.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span>🚰</span>
+                        <h3>Close Running Taps</h3>
+                        <p>Turn off taps while brushing or washing dishes.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span>🧺</span>
+                        <h3>Full Laundry Loads</h3>
+                        <p>Use washing machines with full loads whenever practical.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span>🔧</span>
+                        <h3>Repair Leaks</h3>
+                        <p>Fix leaking taps and pipes to prevent water wastage.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span>🪣</span>
+                        <h3>Use a Bucket</h3>
+                        <p>Use a bucket for cleaning instead of continuously running water.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span>🌱</span>
+                        <h3>Reuse Water</h3>
+                        <p>Reuse suitable household water for gardening where safe.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT PAGE -->
+            <section class="page-section" id="about">
+
+                <div class="content-card about-card">
+                    <div class="about-icon">💧</div>
+                    <h2>About Household Water Usage Calculator</h2>
+
+                    <p>
+                        WaterWise is a household water monitoring application
+                        designed to calculate and analyze daily water consumption.
+                        It helps users understand their water usage patterns and
+                        encourages responsible water management.
+                    </p>
+
+                    <h3>Project Objectives</h3>
+
+                    <ul>
+                        <li>Calculate household water consumption.</li>
+                        <li>Monitor activity-wise water usage.</li>
+                        <li>Generate daily and monthly summaries.</li>
+                        <li>Encourage water conservation.</li>
+                        <li>Maintain historical usage records.</li>
+                    </ul>
+
+                    <h3>Technology Stack</h3>
+                    <p>Java | JSP | Servlets | MySQL | HTML | CSS | JavaScript</p>
+
+                    <p class="project-footer">
+                        B.Tech Computer Science and Engineering – OOPS Mini Project
+                    </p>
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                Household Water Usage Calculator | Every Drop Counts 💧
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
